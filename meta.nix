@@ -26,7 +26,7 @@
       "workstation"
       "mobile"
     ];
-    hazyboi.tags = [
+    polydactyl.tags = [
       "defaults"
       "workstation"
     ];

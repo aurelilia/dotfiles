@@ -8,6 +8,7 @@
 {
   config.catppuccin = lib.mkIf config.feline.theme.enable {
     enable = true;
+    autoEnable = true;
     flavor = "mocha";
     accent = "red";
 

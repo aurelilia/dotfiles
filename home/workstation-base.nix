@@ -31,11 +31,11 @@
       evince
       file-roller
       nautilus
-      pavucontrol
+      pwvucontrol
       feishin
       video-trimmer
       pdfarranger
-      libreoffice-fresh
+      libreoffice
 
       # Fonts / Style
       nerd-fonts.fira-code

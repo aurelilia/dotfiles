@@ -48,7 +48,7 @@
     linkConfig.RequiredForOnline = "routable";
   };
   networking.nameservers = [
-    "10.1.0.1"
+    "10.2.0.1"
     "9.9.9.9"
   ];
 }

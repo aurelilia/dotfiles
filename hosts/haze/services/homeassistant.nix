@@ -34,6 +34,7 @@ in
       "wled"
       "luci"
       "music_assistant"
+      "snapcast"
     ];
 
     extraPackages =
@@ -122,11 +123,21 @@ in
     };
   };
 
+  services.avahi = {
+    enable = true;
+    openFirewall = true;
+    settings.publish = {
+      "disable-publishing" = false;
+      publish-addresses = true;
+      publish-domain = true;
+    };
+  };
   services.music-assistant = {
     enable = true;
     package = pkgs-unstable.music-assistant;
     openFirewall = true;
     providers = [
+      "sendspin"
       "hass"
       "snapcast"
       "opensubsonic"
@@ -151,7 +162,14 @@ in
       }
     ];
   };
-  networking.firewall.allowedTCPPorts = [ 1883 8095 ];
+  networking.firewall.allowedTCPPorts = [
+    1883 # MQTT
+    8095 # MA
+    # Snapcast
+    1704
+    1705
+    1780
+  ];
 
   services.wyoming = {
     faster-whisper.servers.small = {

@@ -47,6 +47,12 @@
     services.gnome.gnome-keyring.enable = true;
 
     # Audio
+    services.avahi = {
+      enable = true;
+      nssmdns4 = true;
+      nssmdns6 = true;
+      openFirewall = true;
+    };
     services.pipewire = {
       enable = true;
       alsa.enable = true;
@@ -69,26 +75,43 @@
           ];
         };
       };
-      extraConfig = {
-        pipewire."99-quantum.conf" = {
-          "context.properties" = {
-            "default.clock.rate" = 48000;
-            "default.clock.quantum" = 1024;
-            "default.clock.min-quantum" = 128;
-            "default.clock.max-quantum" = 2048;
-          };
+      extraConfig.pipewire = {
+        "99-quantum"."context.properties" = {
+          "default.clock.rate" = 48000;
+          "default.clock.quantum" = 1024;
+          "default.clock.min-quantum" = 128;
+          "default.clock.max-quantum" = 2048;
         };
-        pipewire."99-rt.conf" = {
-          "context.modules" = [
-            {
-              name = "libpipewire-module-rt";
-              args = {
-                "nice.level" = -11;
-                "rt.prio" = 19;
-              };
-            }
-          ];
-        };
+        "99-rt"."context.modules" = [
+          {
+            name = "libpipewire-module-rt";
+            args = {
+              "nice.level" = -11;
+              "rt.prio" = 19;
+            };
+          }
+        ];
+        "50-snapcast-discover"."context.modules" = [
+          {
+            name = "libpipewire-module-snapcast-discover";
+            args = {
+              snapcast.discover-local = true;
+              stream.rules = [
+                {
+                  matches = [
+                    {
+                      snapcast.ip = "~.*";
+                    }
+                  ];
+                  actions.create-stream = {
+                    snapcast.stream-name = "default";
+                    node.name = "Snapcast";
+                  };
+                }
+              ];
+            };
+          }
+        ];
       };
     };
     # https://cmm.github.io/soapbox/the-year-of-linux-on-the-desktop.html
@@ -116,7 +139,6 @@
         "threadirqs"
         "quiet"
       ];
-      initrd.systemd.enable = true;
       plymouth.enable = true;
     };
 

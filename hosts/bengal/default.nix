@@ -35,12 +35,6 @@
 
   # Bluetooth stutter stuff
   boot.extraModprobeConfig = ''
-    # Keep Bluetooth coexistence disabled for better BT audio stability
-    options iwlwifi bt_coex_active=0
-
-    # Enable software crypto (helps BT coexistence sometimes)
-    options iwlwifi swcrypto=1
-
     # Disable power saving on Wi-Fi module to reduce radio state changes that might disrupt BT
     options iwlwifi power_save=0
 
@@ -55,7 +49,6 @@
   '';
   hardware.bluetooth.settings = {
     General = {
-      ControllerMode = "bredr"; # Fix frequent Bluetooth audio dropouts
       Experimental = true;
       FastConnectable = true;
     };

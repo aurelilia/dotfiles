@@ -14,12 +14,6 @@
     || (lib.hasPrefix "iscan" (lib.getName pkg))
     || (lib.hasPrefix "vmware" (lib.getName pkg));
 
-  # Extra programs
-  environment.systemPackages = [
-    pkgs.sonarr
-    pkgs.radarr
-  ];
-
   # Steam.
   programs.steam.enable = true;
 
@@ -37,31 +31,8 @@
     }
   '';
 
-  # Bluetooth
-  hardware.bluetooth = {
-    enable = true;
-    powerOnBoot = true;
-  };
-  environment.etc = {
-    "wireplumber/bluetooth.lua.d/51-bluez-config.lua".text = ''
-      bluez_monitor.properties = {
-        ["bluez5.enable-sbc-xq"] = true,
-        ["bluez5.enable-msbc"] = true,
-        ["bluez5.enable-hw-volume"] = true,
-        ["bluez5.headset-roles"] = "[ hsp_hs hsp_ag hfp_hf hfp_ag ]"
-      }
-    '';
-  };
-  feline.persist = {
-    "bluetooth" = {
-      path = "/var/lib/bluetooth";
-      kind = "config";
-    };
-    "cups" = {
-      path = "/var/lib/cups";
-      kind = "config";
-    };
-  };
+  # Wireless
+  feline.wireless.enable = true;
 
   # Printer
   services.avahi.enable = true;
@@ -69,5 +40,9 @@
     enable = true;
     drivers = [ pkgs.ipp-usb ];
     cups-pdf.enable = true;
+  };
+  feline.persist."cups" = {
+    path = "/var/lib/cups";
+    kind = "config";
   };
 }

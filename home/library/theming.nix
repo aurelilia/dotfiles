@@ -6,6 +6,7 @@ let
 in
 {
   home.pointerCursor = {
+    enable = true;
     name = cursor-theme;
     package = cursor-package;
     size = 24;

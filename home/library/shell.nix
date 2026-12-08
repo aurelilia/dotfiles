@@ -49,6 +49,7 @@
     nushell = {
       enable = true;
       shellAliases = config.feline.shellAliases;
+      loadSessionVariables = true;
       configFile.text = ''
         source ${../files/nu/theme.nu}
         source ${../files/nu/config.nu}

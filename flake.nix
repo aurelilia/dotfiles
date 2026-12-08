@@ -2,18 +2,16 @@
   description = "aurelila's full system configurations using Lix, NixOS, and HM";
 
   inputs = {
-    nixpkgs.url = "github:nixos/nixpkgs/nixos-26.05";
+    nixpkgs.url = "github:nixos/nixpkgs/nixos-26.11";
     nixpkgs-unstable.url = "github:nixos/nixpkgs/nixos-unstable";
 
     home-manager = {
-      url = "github:nix-community/home-manager/release-26.05";
+      url = "github:nix-community/home-manager/release-26.11";
       inputs.nixpkgs.follows = "nixpkgs";
     };
     agenix = {
       url = "github:ryantm/agenix";
       inputs.nixpkgs.follows = "nixpkgs";
-      inputs.home-manager.follows = "home-manager";
-      inputs.darwin.follows = "";
     };
     disko = {
       url = "github:nix-community/disko";
@@ -27,8 +25,8 @@
       url = "github:guibou/nixGL";
       inputs.nixpkgs.follows = "nixpkgs-unstable";
     };
-    catppuccin.url = "github:catppuccin/nix/release-26.05";
-    nixos-mail.url = "gitlab:simple-nixos-mailserver/nixos-mailserver/nixos-26.05";
+    catppuccin.url = "github:catppuccin/nix/release-26.11";
+    nixos-mail.url = "gitlab:simple-nixos-mailserver/nixos-mailserver/nixos-26.11";
   };
 
   outputs =
