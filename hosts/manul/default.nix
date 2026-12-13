@@ -34,12 +34,12 @@ in
   # SSH - Server is publically reachable, make it slightly less bad
   services.openssh.ports = [ 9029 ];
 
-  # Use rclone to get access to larger storage on haze
+  # Use rclone to get access to larger storage on HCS
   environment.systemPackages = [
     pkgs.rclone
   ];
   fileSystems."/media" = {
-    device = "haze:/media";
+    device = "boxcrypt:/";
     fsType = "rclone";
     options = [
       "nodev"
