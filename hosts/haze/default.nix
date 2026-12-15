@@ -5,8 +5,6 @@
     ./hardware.nix
 
     ./services/adguard.nix
-    ./services/bupstash.nix
-    ./services/ddclient.nix
     ./services/homeassistant.nix
     ./services/jellyfin.nix
     ./services/nfs.nix
