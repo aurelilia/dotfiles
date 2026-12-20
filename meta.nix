@@ -15,6 +15,11 @@
       "defaults"
       "server"
     ];
+    angora.tags = [
+      "defaults"
+      "server"
+      "mobile"
+    ];
 
     bengal.tags = [
       "defaults"

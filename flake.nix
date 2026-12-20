@@ -75,46 +75,6 @@
           nixpkgsHost.nixfmt
           nixpkgsHost.nix-output-monitor
           nixpkgsHost.nvd
-
-          (nixpkgsHost.octodns.withProviders (
-            ps:
-            with nixpkgsHost;
-            with python3Packages;
-            [
-              octodns-providers.bind
-              (buildPythonPackage rec {
-                pname = "octodns-gcore";
-                version = "1.0.0";
-                pyproject = true;
-
-                src = fetchFromGitHub {
-                  owner = "octodns";
-                  repo = "octodns-gcore";
-                  rev = "f50c31c5886703396aab90ac6e6191dc6db5904c";
-                  hash = "sha256-s/wiDSnmR/hfRKINgolEizk4m39cXLXrpvUCB7aw94w=";
-                };
-
-                nativeBuildInputs = [ setuptools ];
-
-                propagatedBuildInputs = [
-                  octodns
-                  requests
-                ];
-
-                pythonImportsCheck = [ "octodns_gcore" ];
-                nativeCheckInputs = [
-                  requests-mock
-                ];
-
-                meta = with lib; {
-                  description = "GCore DNS provider for octoDNS";
-                  homepage = "https://github.com/octodns/octodns-gcore/";
-                  changelog = "https://github.com/octodns/octodns-gcore/blob/${src.rev}/CHANGELOG.md";
-                  license = licenses.mit;
-                };
-              })
-            ]
-          ))
         ];
       };
 

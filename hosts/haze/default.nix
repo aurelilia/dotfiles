@@ -4,8 +4,6 @@
     ./backup.nix
     ./hardware.nix
 
-    ./services/adguard.nix
-    ./services/homeassistant.nix
     ./services/jellyfin.nix
     ./services/nfs.nix
   ];

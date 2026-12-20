@@ -1,4 +1,5 @@
 #!/bin/sh
+set -e
 
 ssh-copy-id root@$2
 scp hosts/$1/disko.nix root@$2:/tmp/disko.nix

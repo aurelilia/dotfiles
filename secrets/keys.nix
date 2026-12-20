@@ -9,6 +9,7 @@ rec {
   mainecoon = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIAldVnwdJ6zAp54SgIhnD+ywT6yGLft2s9jtGuruAUlH";
   lowlander = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIL3huIw2Xd2xs+SHsaEc1PhysaKYxqzLRyu+uNtKh5ff";
   manul = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAICVdfNFegoXHzvX59rMCa7yDGpZsvnw+zNMD9/04xPbR";
+  angora = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIFNHYPa6QEPfkY76nC11gTnlebMHnYpIDOE3t300fX+u";
 
   all = [
     leela
@@ -18,6 +19,7 @@ rec {
     mainecoon
     lowlander
     manul
+    angora
   ];
   borg = [
     leela
@@ -26,6 +28,7 @@ rec {
     bengal
     lowlander
     manul
+    angora
   ];
   zfs-sender = [
     bengal
@@ -33,6 +36,7 @@ rec {
     haze
     lowlander
     manul
+    angora
   ];
   zfs-receiver.haze.publicKey = haze;
   ssh = [

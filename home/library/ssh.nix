@@ -17,6 +17,7 @@
         ControlPersist = "no";
       };
       "Host haze".User = "root";
+      "Host angora".User = "root";
       "Host manul" = {
         User = "root";
         Port = "9029";
