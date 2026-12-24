@@ -44,37 +44,12 @@ let
         };
       };
 
-      # I want my NAS NFS shares available on GUI systems when needed
-      fileSystems."/haze" = {
-        device = "haze:/media";
-        fsType = "nfs4";
-        options = [
-          "noauto"
-          "x-systemd.idle-timeout=600"
-        ];
-      };
-      fileSystems."/wolf" = {
-        device = "haze:/wolf";
-        fsType = "nfs4";
-        options = [
-          "noauto"
-          "x-systemd.idle-timeout=600"
-        ];
-      };
-      fileSystems."/ziggurat" = {
-        device = "haze:/ziggurat";
-        fsType = "nfs4";
-        options = [
-          "noauto"
-          "x-systemd.idle-timeout=600"
-        ];
-      };
       systemd.services.create-dirs = {
         description = "Create directories";
         wantedBy = [ "multi-user.target" ];
         serviceConfig.Type = "oneshot";
         script = ''
-          mkdir -p /haze /wolf /mnt /ziggurat /media
+          mkdir -p /mnt /media
         '';
       };
 

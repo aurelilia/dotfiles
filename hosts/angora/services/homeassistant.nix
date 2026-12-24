@@ -35,13 +35,14 @@ in
 
     extraPackages =
       python3Packages: with python3Packages; [
-        aiocache # HACS
+        aiocache # MASS
+        babel # homekeeper
       ];
   };
 
   services.openthread-border-router = {
     enable = true;
-    backboneInterfaces = [ "wlp1s0" ];
+    backboneInterfaces = [ "enp3s0f3u1u2c2" ];
     openFirewall = true;
 
     radio = {

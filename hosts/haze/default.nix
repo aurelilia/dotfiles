@@ -3,9 +3,6 @@
   imports = [
     ./backup.nix
     ./hardware.nix
-
-    ./services/jellyfin.nix
-    ./services/nfs.nix
   ];
 
   # Initrd networking kernel drivers
