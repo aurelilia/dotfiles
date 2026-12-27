@@ -42,4 +42,14 @@
     path = "/var/lib/cups";
     kind = "config";
   };
+
+  # Turn off shitty builtin analog audio
+  services.pipewire.wireplumber.extraConfig."30-disable-devices" = {
+    "monitor.alsa.rules" = [
+      {
+        matches = [ { "device.name" = "alsa_card.pci-0000_0c_00.4"; } ];
+        actions.update-props."device.disabled" = true;
+      }
+    ];
+  };
 }

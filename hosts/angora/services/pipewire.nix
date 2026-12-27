@@ -26,6 +26,18 @@
           };
         };
       };
+      extraConfig."30-disable-devices" = {
+        "monitor.alsa.rules" = [
+          {
+            matches = [ { "device.name" = "alsa_card.pci-0000_03_00.1"; } ];
+            actions.update-props."device.disabled" = true;
+          }
+          {
+            matches = [ { "device.name" = "alsa_card.pci-0000_03_00.6"; } ];
+            actions.update-props."device.disabled" = true;
+          }
+        ];
+      };
     };
 
     extraConfig.pipewire-pulse."20-pulseaudio-tcp-sink"."pulse.cmd" = [
