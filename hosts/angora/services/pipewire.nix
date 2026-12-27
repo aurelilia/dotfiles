@@ -44,12 +44,15 @@
   services.avahi = {
     enable = true;
     openFirewall = true;
-    publish.enable = true;
-    publish.userServices = true;
+    settings.publish = {
+      disable-publishing = false;
+      disable-user-service-publishing = false;
+      publish-addresses = true;
+      publish-domain = true;
+    };
   };
 
   security.rtkit.enable = true;
-
   hardware.bluetooth.enable = true;
   hardware.bluetooth.settings."General" = {
     "JustWorksRepairing" = "always";
@@ -57,14 +60,10 @@
     # Device Class: Audio/Video, Set-top box, you can use `hciconfig hci0 class` to verify this.
     "Class" = "0x424";
   };
-  
+
   systemd.services.snapclient-local = {
-    wantedBy = [
-      "pipewire.service"
-    ];
-    after = [
-      "pipewire.service"
-    ];
+    wantedBy = [ "pipewire.service" ];
+    after = [ "pipewire.service" ];
     serviceConfig = {
       ExecStart = "${pkgs.snapcast}/bin/snapclient --player pipewire tcp://localhost:1704";
     };

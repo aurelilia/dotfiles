@@ -113,6 +113,13 @@
           }
         ];
       };
+
+      extraConfig.pipewire-pulse."20-pulseaudio-discover"."pulse.cmd" = [
+        {
+          cmd = "load-module";
+          args = "module-zeroconf-discover";
+        }
+      ];
     };
     # https://cmm.github.io/soapbox/the-year-of-linux-on-the-desktop.html
     users.users.leela.extraGroups = [

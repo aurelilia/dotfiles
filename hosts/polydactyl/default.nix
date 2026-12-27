@@ -9,10 +9,7 @@
     ./hardware.nix
   ];
   nixpkgs.config.allowUnfreePredicate =
-    pkg:
-    (lib.hasPrefix "steam" (lib.getName pkg))
-    || (lib.hasPrefix "iscan" (lib.getName pkg))
-    || (lib.hasPrefix "vmware" (lib.getName pkg));
+    pkg: (lib.hasPrefix "steam" (lib.getName pkg)) || (lib.hasPrefix "iscan" (lib.getName pkg));
 
   # Steam.
   programs.steam.enable = true;

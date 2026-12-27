@@ -6,6 +6,8 @@
     ./hardware.nix
 
     ./services/homeassistant.nix
+    ./services/matter.nix
+    ./services/musicassistant.nix
     ./services/pipewire.nix
   ];
 
