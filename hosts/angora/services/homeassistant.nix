@@ -62,6 +62,7 @@ in
     enable = true;
     port = 51322;
     bluetoothSupport = true;
+    extraArgs = [ "--bluetooth-adapter=0" ];
   };
 
   services.avahi = {
@@ -75,9 +76,9 @@ in
   };
   services.music-assistant = {
     enable = true;
-    package = pkgs-unstable.music-assistant;
     openFirewall = true;
     providers = [
+      "builtin"
       "sendspin"
       "hass"
       "snapcast"
