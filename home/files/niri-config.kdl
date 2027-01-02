@@ -300,15 +300,26 @@ binds {
 window-rule {
   background-effect {
     blur true
-    xray false
   }
 }
 
 blur {
   passes 3        // more passes = stronger blur (default: 3)
   offset 3.0      // sample distance per pass (default: 3.0)
-  noise 0.04      // grain overlay (default: 0.02)
+  noise 0.08      // grain overlay (default: 0.02)
   saturation 1.5  // color saturation boost (default: 1.5)
+}
+
+// Specific screens. In global config since these are connected to a dock
+output "Dell Inc. DELL S2721D HK7CP43" {
+    mode "2560x1440"
+    position x=0 y=0
+    transform "270"
+}
+output "Samsung Electric Company LU28R55 HNMW602400" {
+    mode "3840x2160"
+    scale 1.5
+    position x=1440 y=780
 }
 
 // Noctalia
@@ -324,7 +335,6 @@ layer-rule {
     match namespace="noctalia-window-switcher"
     background-effect {
         blur true
-        xray false
     }
 }
 
@@ -347,10 +357,8 @@ debug {
 
 // Env stuff
 spawn-at-startup "~/.config/niri/scripts/autostart.sh"
-spawn-at-startup "xwayland-satellite"
 
 environment {
-    DISPLAY ":0"
     NIXOS_OZONE_WL "1"
     ELECTRON_OZONE_PLATFORM_HINT "wayland"
     IS_NIRI "1"

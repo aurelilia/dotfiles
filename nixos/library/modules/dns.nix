@@ -16,6 +16,7 @@ in
         "tessa.dog" = cfg.baseRecord;
         "catin.eu" = cfg.baseRecord;
         "elentari.eu" = cfg.baseRecord;
+        "silex-da.de" = cfg.baseRecord;
       };
     };
   };
